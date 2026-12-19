@@ -55,7 +55,7 @@ dart pub -C packages/anchored_menu publish --dry-run
 The workspace shares a single `pubspec.lock` and `.dart_tool/package_config.json`
 at the repository root; both are managed by `flutter pub get` and must not be
 created inside individual packages. Packages can depend on each other with a
-normal version constraint (for example `anchored_menu: ^0.1.3`): inside the
+normal version constraint (for example `anchored_menu: ^0.1.4`): inside the
 workspace pub resolves the local copy, while consumers get the version hosted
 on pub.dev.
 

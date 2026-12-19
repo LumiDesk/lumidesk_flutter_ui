@@ -26,7 +26,7 @@ LumiDesk UI 是 LumiDesk 组织的 Flutter UI 组件 monorepo。它独立于 Ver
 ## Workspace 规则
 
 - 每个成员（包括 example）的 `pubspec.yaml` 必须有 `resolution: workspace`，SDK 约束统一为 `^3.13.2`（Flutter 约束按包需要声明）。
-- 成员之间互相依赖照常写 hosted 版本约束，例如 `anchored_menu: ^0.1.3`，不要写 `path:`。workspace 内 pub 会自动解析到本地包（版本约束仍须满足），发布后消费者则拿到 pub.dev 上的版本。这也是允许不同组件互相引用的机制。
+- 成员之间互相依赖照常写 hosted 版本约束，例如 `anchored_menu: ^0.1.4`，不要写 `path:`。workspace 内 pub 会自动解析到本地包（版本约束仍须满足），发布后消费者则拿到 pub.dev 上的版本。这也是允许不同组件互相引用的机制。
 - 整个 workspace 只有根目录的 `pubspec.lock` 和 `.dart_tool/package_config.json`。根 `pubspec.lock` 纳入版本管理以保证 CI 可复现；成员目录内不要保留自己的 lockfile 或 `.dart_tool`。
 - 在根目录执行一次 `flutter pub get` 即可解析全部成员，包括 example。新增包不需要修改根 pubspec 的成员列表，用 `dart pub workspace list` 确认已被纳入。不要跨包 `cd` 后单独 `pub get` 造成第二份解析。
 - 每个可发布包必须自包含：只有包目录下的文件会进入发布归档，包内的 pubspec、analysis_options、README、LICENSE、CHANGELOG 不得引用包目录之外的文件。多个包需要的共享代码应抽成 `packages/` 下的独立包并作为依赖引用，不复制实现。
@@ -57,11 +57,11 @@ dart pub -C packages/<name> publish --dry-run
 
 - 各包版本互相独立，各自在 `CHANGELOG.md` 顶部维护 `## [Unreleased]` 段落；用户可见变化才写 CHANGELOG，纯内部改动不写。
 - 发布时更新该包的 `pubspec.yaml` 版本和 `CHANGELOG.md`，创建 annotated tag `<package>-vX.Y.Z`（例如 `anchored_menu-v0.1.4`）并推送。每个包在 `.github/workflows/publish-<package>.yml` 有独立 workflow，只在匹配 `on.push.tags` 的标签推送时运行，通过官方 `dart-lang/setup-dart/.github/workflows/publish.yml@v1` reusable workflow 与 GitHub OIDC 发布，`working-directory` 指向 `packages/<package>`。
-- pub.dev 上每个包的 Automated publishing 需配置为仓库 `LumiDesk/lumidesk_flutter_ui`、tag pattern `<package>-v{{version}}`。`anchored_menu` 从旧仓库迁移后，必须在 pub.dev Admin 把仓库与 tag pattern 更新为新仓库和 `anchored_menu-v{{version}}`，之后的版本才能经新 workflow 发布。
+- pub.dev 上每个包的 Automated publishing 已配置为仓库 `LumiDesk/lumidesk_flutter_ui`、tag pattern `<package>-v{{version}}`：`anchored_menu` 使用 `anchored_menu-v{{version}}`，`solid_dialog` 使用 `solid_dialog-v{{version}}`。每个包在 `.github/workflows/publish-<package>.yml` 有对应的标签触发 workflow，并使用 GitHub OIDC 发布。
 - 全新包第一次发布只能由维护者在本地执行 `dart pub publish` 创建；包在 pub.dev 上存在之后才能开启自动化发布。
 - 不要把长期有效的 pub.dev token 放入 GitHub Secrets；不要使用 `--skip-validation`。
 - 已发布版本不可覆盖；发布标签不得复用、移动或删除。未经维护者明确授权，不要 push、打发布标签、运行发布脚本或执行 `dart pub publish`。
-- 旧仓库 `LumiDesk/anchored_menu` 的已发布版本（0.1.3 及以前）的 pub.dev 元数据仍指向旧仓库；在带新仓库链接的 `anchored_menu` 版本发布之前，不应删除旧仓库（可以归档）。
+- `anchored_menu` 0.1.4 及以后与 `solid_dialog` 0.1.0 的 pub.dev 元数据指向本仓库；旧仓库 `LumiDesk/anchored_menu` 中 0.1.3 及以前版本的历史页面仍指向旧仓库链接。
 
 ## 文档与提交
 
