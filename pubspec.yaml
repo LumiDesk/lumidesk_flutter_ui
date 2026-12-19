@@ -1,0 +1,13 @@
+name: lumidesk_ui_workspace
+description: "Workspace for the LumiDesk UI Flutter packages."
+publish_to: none
+
+environment:
+  sdk: ^3.13.2
+
+# Members are picked up automatically. `packages/*` matches published packages
+# (and any future example apps directly under `packages/` are matched by the
+# second glob pattern).
+workspace:
+  - packages/*
+  - packages/*/example
