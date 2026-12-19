@@ -1,0 +1,21 @@
+name: Publish solid_dialog to pub.dev
+
+on:
+  push:
+    tags:
+      # Keep in sync with the pub.dev automated publishing tag pattern:
+      # solid_dialog-v{{version}}
+      - 'solid_dialog-v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    permissions:
+      contents: read
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: packages/solid_dialog
