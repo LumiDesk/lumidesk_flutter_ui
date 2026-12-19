@@ -2,10 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-19
+
 ### Changed
 
-- Move the package into the LumiDesk UI monorepo. There are no code or API
-  changes.
+- Move the package into the LumiDesk UI monorepo, with updated repository and
+  issue tracker links. There are no code or API changes.
 
 ## [0.1.3] - 2026-10-17
 
