@@ -1,18 +1,18 @@
-# Anchored Menu Agent 开发指南
+# anchored_menu 开发指南
 
-本文件是仓库内 Agent 与维护者的执行规范，记录当前架构边界、质量门禁和发布规则。
+本文件是 `packages/anchored_menu` 的包级规范。仓库级规则（workspace、发布、许可证、提交）见 [../../AGENTS.md](../../AGENTS.md)，与之冲突时以仓库级规则为准。
 
 ## 项目定位
 
 `anchored_menu` 是发布到 pub.dev 的独立 Flutter Widget 包，提供贴近触发器显示、支持递归卡片式子菜单的锚点弹出菜单。
 
-- 仓库：`LumiDesk/anchored_menu`
+- 仓库：`LumiDesk/lumidesk_ui`，目录 `packages/anchored_menu`
 - 包名：`anchored_menu`
-- 许可证：BSD 3-Clause
-- CI 固定工具链：Flutter 3.47.2 / Dart 3.13.2
+- 许可证：BSD 3-Clause（见包内 `LICENSE`）
+- 固定工具链：Flutter 3.47.2 / Dart 3.13.2
 - 运行时依赖：仅 Flutter SDK
 
-这个包必须保持可脱离 Veri Fin 独立使用。不要在包内引入业务模型、账目概念、Veri Fin 设计令牌、应用本地化文案或应用状态管理。
+这个包必须保持可脱离 Veri Fin 等其他应用独立使用。不要在包内引入业务模型、账目概念、应用设计令牌、应用本地化文案或应用状态管理。
 
 与维护者沟通时使用中文；代码、API 名称、提交信息和包文档使用英文。
 
@@ -25,9 +25,8 @@
 | `lib/src/anchored_menu_entry.dart` | 公开菜单条目与数据模型 |
 | `lib/src/anchored_menu_theme.dart` | 公开 `ThemeExtension` 与解析后的主题值 |
 | `lib/src/anchored_menu_route.dart` | 内部弹层路由、定位、动画、焦点与绘制 |
-| `example/` | 通过 path dependency 使用本包的可运行 Android/Web 示例 |
-| `test/` | Widget 测试与发布脚本单元测试 |
-| `scripts/publish.dart` | 维护者发布辅助脚本 |
+| `example/` | 通过 workspace 依赖本包的可运行 Android/Web 示例 |
+| `test/` | Widget 测试 |
 | `doc/screenshots/` | README 与 pub.dev 使用的截图 |
 
 `AnchoredMenuRoute` 和 `ResolvedAnchoredMenuTheme` 位于 `lib/src`，不从公开 barrel 导出。路由和渲染实现应保持私有；如果其他文件需要复用，优先抽到明确的内部模块，不要直接导出实现细节。
@@ -107,20 +106,15 @@
 
 每项行为变化都必须有针对性 Widget 或单元测试。
 
-提交前执行：
+在仓库根目录执行：
 
 ```powershell
+flutter pub get
 dart format --output=none --set-exit-if-changed .
 flutter analyze
-flutter test
 ```
 
-随后在 `example/` 目录执行：
-
-```powershell
-flutter analyze
-flutter test
-```
+然后分别在本包目录与 `example/` 目录执行 `flutter test`。发布前在仓库根执行 `dart pub -C packages/anchored_menu publish --dry-run`，必须为 0 warnings。
 
 测试应覆盖适用的场景：
 
@@ -137,85 +131,11 @@ flutter test
 
 不要用 golden 测试替代交互测试。可以增加 golden 做视觉回归，但仍需保留行为断言。
 
-## 发布包卫生
-
-发布前必须先检查：
-
-```powershell
-dart pub publish --dry-run
-```
-
-完整确认待发布文件列表。
-
-`.pubignore` 会覆盖 `.gitignore` 的发布忽略规则。修改 `.pubignore` 时必须确认以下本地构建/缓存内容仍被排除：
-
-- `/build/`
-- `/coverage/`
-- `/doc/api/`
-- `/*.iml`
-- `scripts/`
-- `test/scripts_publish_test.dart`
-
-发布校验必须为 `0 warnings`。不要使用 `--skip-validation`，也不要忽略无关警告。
-
-README 和 `pubspec.yaml` 引用的截图路径必须真实存在，并被包含在发布归档中。
-
-## 发布流程
-
-`CHANGELOG.md` 必须包含 `## [Unreleased]` 段落和发布说明。发布脚本会把其中的说明提升为带日期的正式版本。
-
-先预览：
-
-```powershell
-dart run scripts/publish.dart patch --dry-run
-```
-
-正式发布命令：
-
-```powershell
-dart run scripts/publish.dart patch
-dart run scripts/publish.dart minor
-dart run scripts/publish.dart major
-dart run scripts/publish.dart 1.2.3
-```
-
-脚本会依次：
-
-1. 要求 `main` 分支工作树干净，且不落后 `origin/main`。
-2. 校验本机 Flutter 与 CI 固定版本一致。
-3. 更新 `pubspec.yaml` 和 `CHANGELOG.md`。
-4. 执行格式化、依赖安装、包与 example 的静态分析和测试。
-5. 校验发布包内容。
-6. 创建 `chore: release vX.Y.Z` 提交。
-7. 创建并推送 annotated `vX.Y.Z` 标签。
-8. 等待 GitHub Actions 发布 workflow。
-
-未经维护者明确授权，不要运行正式发布脚本、推送发布标签或直接执行 `dart pub publish`。
-
-pub.dev 已发布版本不可覆盖。发布标签不得复用、移动或删除；仓库 ruleset 已保护 `v*` 标签不被更新和删除。
-
-## GitHub 与贡献
-
-- 外部 PR 创建已通过 `pull_request_creation_policy: collaborators_only` 关闭。
-- Issue 保持开放，用于接收反馈。
-- 未经维护者明确决定，不得重新开放外部 PR。
-- 接受的改动由维护者直接实施。
-- 未经要求不要推送提交。
-- 使用简短明确的提交信息，如 `feat: add ...`、`fix: ...`、`chore: ...`；不要添加 AI 或 Codex 署名。
-
-## CI 与发布
-
-- `.github/workflows/ci.yml` 在 `main` 和 PR 上执行格式检查、静态分析、包测试、example 测试和发布 dry-run。
-- `.github/workflows/publish.yml` 只在推送 `vX.Y.Z` 标签时运行。
-- 发布使用 pub.dev OIDC 和官方 `dart-lang/setup-dart/.github/workflows/publish.yml@v1` reusable workflow。
-- pub.dev 的 tag pattern 是 `v{{version}}`，`pubspec.yaml` 版本必须与标签完全一致。
-- 不要把长期有效的 pub.dev 凭据加入 GitHub Secrets。
-
 ## 文档与完成标准
 
 - `README.md` 是公开包页面，必须保持安装、用法、主题、键盘行为、截图和许可证信息准确。
-- `CHANGELOG.md` 记录所有已发布变化，使用面向用户的措辞。
-- 不在仓库中添加计划、过程记录或评审 transcript。
+- `CHANGELOG.md` 记录所有已发布变化，使用面向用户的措辞；顶部保留 `## [Unreleased]`。
+- 不在仓库中添加计划、过程记录或评审 transcript；文档只陈述当前事实。
 - 实现与文档冲突时，先以源码、测试、workflow 和发布脚本为准，再同步修正文档。
 
 汇报完成前确认：

@@ -1,0 +1,21 @@
+name: Publish anchored_menu to pub.dev
+
+on:
+  push:
+    tags:
+      # Keep in sync with the pub.dev automated publishing tag pattern:
+      # anchored_menu-v{{version}}
+      - 'anchored_menu-v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    permissions:
+      contents: read
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: packages/anchored_menu

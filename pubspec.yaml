@@ -5,9 +5,8 @@ publish_to: none
 environment:
   sdk: ^3.13.2
 
-# Members are picked up automatically. `packages/*` matches published packages
-# (and any future example apps directly under `packages/` are matched by the
-# second glob pattern).
+# Members are picked up automatically: every package under `packages/` and its
+# nested `example/` app.
 workspace:
   - packages/*
   - packages/*/example

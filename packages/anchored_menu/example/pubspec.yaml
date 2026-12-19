@@ -6,9 +6,10 @@ version: 0.1.0+1
 environment:
   sdk: ^3.13.2
 
+resolution: workspace
+
 dependencies:
-  anchored_menu:
-    path: ../
+  anchored_menu: ^0.1.3
   flutter:
     sdk: flutter
 

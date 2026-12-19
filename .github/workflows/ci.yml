@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  verify:
+    name: Format, analyze, test, publish check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.2'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze workspace
+        run: flutter analyze
+
+      - name: Test packages
+        run: |
+          for pubspec in packages/*/pubspec.yaml; do
+            package_dir="$(dirname "$pubspec")"
+            echo "::group::$package_dir"
+            (cd "$package_dir" && flutter test)
+            echo "::endgroup::"
+          done
+
+      - name: Test examples
+        run: |
+          for pubspec in packages/*/example/pubspec.yaml; do
+            example_dir="$(dirname "$pubspec")"
+            echo "::group::$example_dir"
+            (cd "$example_dir" && flutter test)
+            echo "::endgroup::"
+          done
+
+      - name: Validate publish contents
+        run: |
+          for pubspec in packages/*/pubspec.yaml; do
+            package_dir="$(dirname "$pubspec")"
+            echo "::group::publish dry-run: $package_dir"
+            dart pub -C "$package_dir" publish --dry-run
+            echo "::endgroup::"
+          done

@@ -3,6 +3,8 @@
 A lightweight anchored popup menu for Flutter with recursive card-style
 submenus, controlled selection, and customizable theming.
 
+Part of the [LumiDesk UI](https://github.com/LumiDesk/lumidesk_ui) component family.
+
 The menu stays close to the widget that opened it, keeps every ancestor card
 visible while navigating a submenu, and works with any trigger widget.
 
