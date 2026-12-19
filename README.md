@@ -14,7 +14,7 @@ never downloaded, resolved, or bundled.
 | Package | Description | License | pub.dev |
 | --- | --- | --- | --- |
 | [`anchored_menu`](packages/anchored_menu) | Anchored popup menus with recursive card-style submenus, keyboard navigation, and theme support. | BSD-3-Clause | [anchored_menu](https://pub.dev/packages/anchored_menu) |
-| [`solid_dialog`](packages/solid_dialog) | Opaque, themeable dialogs with tone-aware actions and route-safe loading/progress helpers. | MIT | [solid_dialog](https://pub.dev/packages/solid_dialog) |
+| [`solid_dialog`](packages/solid_dialog) | Opaque, themeable dialogs with tone-aware actions and route-safe loading/progress helpers. | BSD-3-Clause | [solid_dialog](https://pub.dev/packages/solid_dialog) |
 
 More packages will be added under [`packages/`](packages). Each package keeps
 its own README, CHANGELOG, LICENSE, tests, and example.
@@ -88,10 +88,10 @@ reuse, move, or delete a tag for a version that has been published.
 
 ## License
 
-Code in this repository is released under the [MIT License](LICENSE). Packages
-may ship their own license: [`anchored_menu`](packages/anchored_menu) remains
-under BSD-3-Clause, see its [LICENSE](packages/anchored_menu/LICENSE). Check
-the license in the package directory before redistributing.
+All code in this repository and every package is released under the
+[BSD 3-Clause License](LICENSE). Each package carries the same license in its
+directory: see [`anchored_menu`](packages/anchored_menu/LICENSE) and
+[`solid_dialog`](packages/solid_dialog/LICENSE).
 
 ## Issues
 

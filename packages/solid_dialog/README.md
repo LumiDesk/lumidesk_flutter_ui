@@ -6,6 +6,16 @@ actions, keyboard-safe layouts, and route-safe loading helpers.
 Part of the [LumiDesk UI](https://github.com/LumiDesk/lumidesk_flutter_ui)
 component family.
 
+## Screenshots
+
+| Destructive confirmation | Custom actions |
+| :---: | :---: |
+| ![Destructive confirmation dialog in the light theme](doc/screenshots/dialog-destructive-light.png) | ![Custom three-action dialog in the light theme](doc/screenshots/dialog-custom-light.png) |
+
+| Text input | Progress (dark theme) |
+| :---: | :---: |
+| ![Single-line text input dialog in the light theme](doc/screenshots/dialog-input-light.png) | ![Progress dialog at 50 percent in the dark theme](doc/screenshots/dialog-progress-dark.png) |
+
 ## Features
 
 - A self-drawn opaque dialog card, optionally with a tinted status icon for
@@ -260,4 +270,4 @@ form fields share the card color.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+BSD 3-Clause. See [LICENSE](LICENSE).

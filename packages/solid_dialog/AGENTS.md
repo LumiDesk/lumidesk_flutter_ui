@@ -8,7 +8,7 @@
 
 - 仓库：`LumiDesk/lumidesk_flutter_ui`，目录 `packages/solid_dialog`
 - 包名：`solid_dialog`
-- 许可证：MIT（见包内 `LICENSE`）
+- 许可证：BSD 3-Clause（见包内 `LICENSE`）
 - 固定工具链：Flutter 3.47.2 / Dart 3.13.2
 - 运行时依赖：仅 Flutter SDK
 - 组件来源：从 Veri Fin 的 `VeriDialog` 抽取，公开命名不使用 `Veri` 前缀

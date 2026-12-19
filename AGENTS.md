@@ -10,7 +10,7 @@ LumiDesk UI 是 LumiDesk 组织的 Flutter UI 组件 monorepo。它独立于 Ver
 - 组织方式：Dart pub workspace（Dart 3.6+ 的官方 monorepo 支持）
 - 固定工具链：Flutter 3.47.2 / Dart 3.13.2
 - 发布：`packages/<name>` 各自独立发布到 pub.dev
-- 许可证：新增包使用 MIT；历史包 `anchored_menu` 保持 BSD-3-Clause，除非维护者明确决定变更
+- 许可证：仓库代码与所有包统一使用 BSD-3-Clause（见根 `LICENSE` 与各包内 `LICENSE`）
 
 ## 目录结构
 
@@ -74,5 +74,5 @@ dart pub -C packages/<name> publish --dry-run
 
 ## 许可证
 
-- 根目录 `LICENSE` 为 MIT，新包默认在包目录放 MIT 的 `LICENSE`。
-- `packages/anchored_menu/LICENSE` 是 BSD-3-Clause，迁移时保持不变。变更已发布包的许可证必须由维护者明确决定，并在该包 CHANGELOG 中说明；已发布版本的许可证不可追溯更改。
+- 根目录 `LICENSE` 与所有包内的 `LICENSE` 统一为 BSD-3-Clause。
+- 变更已发布包的许可证必须由维护者明确决定，并在该包 CHANGELOG 中说明；已发布版本的许可证不可追溯更改。`solid_dialog 0.1.0` 曾以 MIT 发布，0.1.1 起为 BSD-3-Clause。

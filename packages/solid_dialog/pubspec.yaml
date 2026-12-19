@@ -1,6 +1,6 @@
 name: solid_dialog
 description: "Polished, accessible Flutter dialogs with solid surfaces, tone-aware actions, keyboard-safe layouts, and route-safe loading helpers."
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/LumiDesk/lumidesk_flutter_ui/tree/main/packages/solid_dialog
 issue_tracker: https://github.com/LumiDesk/lumidesk_flutter_ui/issues
 topics:
@@ -9,6 +9,15 @@ topics:
   - flutter-widget
   - ui-components
   - design-system
+screenshots:
+  - description: Destructive confirmation dialog with a warning icon and a filled danger action.
+    path: doc/screenshots/dialog-destructive-light.png
+  - description: Custom dialog with an info tone icon and three stacked actions.
+    path: doc/screenshots/dialog-custom-light.png
+  - description: Single-line text input dialog with a visible field fill and border.
+    path: doc/screenshots/dialog-input-light.png
+  - description: Progress dialog in the dark theme with a stage label, progress bar, percentage, and cancel action.
+    path: doc/screenshots/dialog-progress-dark.png
 
 environment:
   sdk: ^3.13.2

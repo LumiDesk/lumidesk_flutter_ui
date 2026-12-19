@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-19
+
+### Added
+
+- Add four Android screenshots to the README and the pub.dev gallery:
+  destructive confirmation, a custom three-action dialog, text input, and a
+  dark-theme progress dialog.
+
+### Changed
+
+- Change the license from MIT to BSD-3-Clause, aligned with the other
+  LumiDesk UI packages.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
