@@ -94,6 +94,6 @@ the license in the package directory before redistributing.
 
 ## Issues
 
-Please use the repository's [issue tracker](https://github.com/LumiDesk/lumidesk_ui/issues).
+Please use the repository's [issue tracker](https://github.com/LumiDesk/lumidesk_flutter_ui/issues).
 External pull requests are not accepted; accepted changes are implemented by
 the maintainers.

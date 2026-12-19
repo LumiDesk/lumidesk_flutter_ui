@@ -6,7 +6,7 @@
 
 LumiDesk UI 是 LumiDesk 组织的 Flutter UI 组件 monorepo。它独立于 Veri Fin 等具体应用；应用只是这些包的消费者。组件的首要复用场景是组织内多个 Flutter 应用共享同一套交互与视觉风格，其次才是公开发布给其他开发者使用。
 
-- 仓库：`LumiDesk/lumidesk_ui`
+- 仓库：`LumiDesk/lumidesk_flutter_ui`
 - 组织方式：Dart pub workspace（Dart 3.6+ 的官方 monorepo 支持）
 - 固定工具链：Flutter 3.47.2 / Dart 3.13.2
 - 发布：`packages/<name>` 各自独立发布到 pub.dev
@@ -57,7 +57,7 @@ dart pub -C packages/<name> publish --dry-run
 
 - 各包版本互相独立，各自在 `CHANGELOG.md` 顶部维护 `## [Unreleased]` 段落；用户可见变化才写 CHANGELOG，纯内部改动不写。
 - 发布时更新该包的 `pubspec.yaml` 版本和 `CHANGELOG.md`，创建 annotated tag `<package>-vX.Y.Z`（例如 `anchored_menu-v0.1.4`）并推送。每个包在 `.github/workflows/publish-<package>.yml` 有独立 workflow，只在匹配 `on.push.tags` 的标签推送时运行，通过官方 `dart-lang/setup-dart/.github/workflows/publish.yml@v1` reusable workflow 与 GitHub OIDC 发布，`working-directory` 指向 `packages/<package>`。
-- pub.dev 上每个包的 Automated publishing 需配置为仓库 `LumiDesk/lumidesk_ui`、tag pattern `<package>-v{{version}}`。`anchored_menu` 从旧仓库迁移后，必须在 pub.dev Admin 把仓库与 tag pattern 更新为新仓库和 `anchored_menu-v{{version}}`，之后的版本才能经新 workflow 发布。
+- pub.dev 上每个包的 Automated publishing 需配置为仓库 `LumiDesk/lumidesk_flutter_ui`、tag pattern `<package>-v{{version}}`。`anchored_menu` 从旧仓库迁移后，必须在 pub.dev Admin 把仓库与 tag pattern 更新为新仓库和 `anchored_menu-v{{version}}`，之后的版本才能经新 workflow 发布。
 - 全新包第一次发布只能由维护者在本地执行 `dart pub publish` 创建；包在 pub.dev 上存在之后才能开启自动化发布。
 - 不要把长期有效的 pub.dev token 放入 GitHub Secrets；不要使用 `--skip-validation`。
 - 已发布版本不可覆盖；发布标签不得复用、移动或删除。未经维护者明确授权，不要 push、打发布标签、运行发布脚本或执行 `dart pub publish`。

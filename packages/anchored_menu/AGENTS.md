@@ -6,7 +6,7 @@
 
 `anchored_menu` 是发布到 pub.dev 的独立 Flutter Widget 包，提供贴近触发器显示、支持递归卡片式子菜单的锚点弹出菜单。
 
-- 仓库：`LumiDesk/lumidesk_ui`，目录 `packages/anchored_menu`
+- 仓库：`LumiDesk/lumidesk_flutter_ui`，目录 `packages/anchored_menu`
 - 包名：`anchored_menu`
 - 许可证：BSD 3-Clause（见包内 `LICENSE`）
 - 固定工具链：Flutter 3.47.2 / Dart 3.13.2
