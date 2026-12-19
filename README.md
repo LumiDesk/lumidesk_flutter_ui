@@ -14,6 +14,7 @@ never downloaded, resolved, or bundled.
 | Package | Description | License | pub.dev |
 | --- | --- | --- | --- |
 | [`anchored_menu`](packages/anchored_menu) | Anchored popup menus with recursive card-style submenus, keyboard navigation, and theme support. | BSD-3-Clause | [anchored_menu](https://pub.dev/packages/anchored_menu) |
+| [`solid_dialog`](packages/solid_dialog) | Opaque, themeable dialogs with tone-aware actions and route-safe loading/progress helpers. | MIT | Not published yet |
 
 More packages will be added under [`packages/`](packages). Each package keeps
 its own README, CHANGELOG, LICENSE, tests, and example.

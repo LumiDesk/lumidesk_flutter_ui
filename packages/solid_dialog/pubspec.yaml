@@ -1,0 +1,30 @@
+name: solid_dialog
+description: "Polished, accessible Flutter dialogs with solid surfaces, tone-aware actions, keyboard-safe layouts, and route-safe loading helpers."
+version: 0.1.0
+repository: https://github.com/LumiDesk/lumidesk_flutter_ui/tree/main/packages/solid_dialog
+issue_tracker: https://github.com/LumiDesk/lumidesk_flutter_ui/issues
+topics:
+  - flutter
+  - dialog
+  - dialogs
+  - flutter-widget
+  - ui-components
+  - design-system
+
+environment:
+  sdk: ^3.13.2
+  flutter: ">=3.47.2"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
