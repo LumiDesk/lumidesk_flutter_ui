@@ -28,6 +28,20 @@ component family.
 - Respects `MediaQuery.disableAnimations` for users who reduce motion.
 - No third-party runtime dependencies beyond Flutter itself.
 
+## Example
+
+The runnable gallery in [`example/`](example) opens every helper from a simple
+page and shows the last result. It has Android and web platform projects:
+
+```bash
+cd packages/solid_dialog/example
+flutter run
+```
+
+Pick an Android device or emulator, or a Chrome/Edge device for the web build.
+The gallery uses only the package's default Material 3 theming, so it is also
+a good starting point for trying your own `SolidDialogThemeData`.
+
 ## Getting started
 
 ```yaml
